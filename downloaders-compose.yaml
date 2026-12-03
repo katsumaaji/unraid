@@ -69,3 +69,23 @@ services:
       - QBT_STARTUP_DELAY=0
       - QBT_LOG_LEVEL=INFO
     restart: always
+  ---
+  gluetun:
+    image: qmcgaw/gluetun
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - 8888:8888/tcp # HTTP proxy
+      - 8388:8388/tcp # Shadowsocks
+      - 8388:8388/udp # Shadowsocks
+    volumes:
+      - /mnt/cache/appdata/gluetun:/gluetun
+    environment:
+      - VPN_SERVICE_PROVIDER=private internet access
+      - OPENVPN_USER=p1002179
+      - OPENVPN_PASSWORD=E4jfjh2z5a
+      - SERVER_REGIONS=Netherlands
+      - UPDATER_PERIOD=0
