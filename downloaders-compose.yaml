@@ -69,7 +69,6 @@ services:
       - QBT_STARTUP_DELAY=0
       - QBT_LOG_LEVEL=INFO
     restart: always
-  ---
   gluetun:
     image: qmcgaw/gluetun
     container_name: gluetun
