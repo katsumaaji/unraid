@@ -68,4 +68,15 @@ services:
     ports:
       - 9696:9696
     restart: always
-
+  arr-dashboard:
+    image: khak1s/arr-dashboard:latest
+    container_name: arr-dashboard
+    environment:
+      - PUID=99  # Set to your user ID (run `id -u` on host)
+      - PGID=100  # Set to your group ID (run `id -g` on host)
+    volumes:
+      - /mnt/user/appdata/arr-dashboard:/config
+    ports:
+      - 3000:3000
+    restart: unless-stopped
+    stop_grace_period: 120s
