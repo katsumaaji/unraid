@@ -85,7 +85,6 @@ services:
     environment:
       - VPN_SERVICE_PROVIDER=private internet access
       - OPENVPN_USER=p1002179
-      - OPENVPN_PASSWORD=E4jfjh2z5a
+      - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
       - SERVER_REGIONS=Netherlands
-      - UPDATER_PERIOD=0
     restart: always
