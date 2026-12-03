@@ -1,6 +1,6 @@
 services:
   sabnzbd:
-    image: binhex/arch-sabnzbd:latest
+    image: lscr.io/linuxserver/sabnzbd:latest
     container_name: sabnzbd
     environment:
       - PUID=99
