@@ -15,7 +15,7 @@ services:
       - 8989:8989
     restart: always
 
-  sonarr:
+  sonarr-anime:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr-anime
     environment:
