@@ -1,0 +1,14 @@
+services:
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/binhex-sabnzbdvpn:/config
+      - /mnt/user/data/:/data #optional
+    ports:
+      - 8890:8080
+    restart: always
