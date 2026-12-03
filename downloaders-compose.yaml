@@ -88,3 +88,4 @@ services:
       - OPENVPN_PASSWORD=E4jfjh2z5a
       - SERVER_REGIONS=Netherlands
       - UPDATER_PERIOD=0
+    restart: always
