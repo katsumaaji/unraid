@@ -12,6 +12,22 @@ services:
     ports:
       - 8890:8080
     restart: always
+  services:
+  qbittorrent:
+    image: binhex/arch-qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=99
+      - PGID=100
+      - WEBUI_PORT=8880
+    volumes:
+      - /mnt/user/appdata/binhex-qbittorrentvpn:/config
+      - /mnt/user/data:/data
+    ports:
+      - "8880:8080" # Web UI
+      - "58946:58946" # Incoming torrent traffic (TCP)
+      - "58946:58946/udp" # Incoming torrent traffic (UDP)
+    restart: always
   qui:
     image: ghcr.io/autobrr/qui:latest
     container_name: qui
@@ -23,4 +39,35 @@ services:
       - /mnt/user/appdata/qui:/config  
     ports:
       - 7476:7476
-  
+  services:
+  qbit_manage:
+    container_name: qbit_manage
+    image: ghcr.io/stuffanthings/qbit_manage:latest
+    volumes:
+      - /mnt/user/appdata/qbitmanage/:/config:rw
+      - /mnt/user/data/torrents/:/data/torrents:rw
+      - /mnt/user/appdata/qbittorrent/:/qbittorrent/:ro
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+      - QBT_WEB_SERVER=true    # off by default
+      - QBT_WEB_USERNAME=admin # creates the login on first start
+      - QBT_WEB_PASSWORD=Wh1te-Rabbit! # replace it; 8+ characters, 3 of upper/lower/number/special
+      - QBT_RUN=false
+      - QBT_SCHEDULE=1440
+      - QBT_CONFIG_DIR=/config
+      - QBT_LOGFILE=qbit_manage.log
+      - QBT_RECHECK=false
+      - QBT_CAT_UPDATE=false
+      - QBT_TAG_UPDATE=false
+      - QBT_REM_UNREGISTERED=false
+      - QBT_REM_ORPHANED=false
+      - QBT_TAG_TRACKER_ERROR=false
+      - QBT_TAG_NOHARDLINKS=false
+      - QBT_SHARE_LIMITS=false
+      - QBT_SKIP_CLEANUP=false
+      - QBT_DRY_RUN=false
+      - QBT_STARTUP_DELAY=0
+      - QBT_LOG_LEVEL=INFO
+    restart: always
