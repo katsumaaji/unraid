@@ -23,9 +23,9 @@ services:
       - /mnt/user/appdata/binhex-qbittorrentvpn:/config
       - /mnt/user/data:/data
     ports:
-      - "8880:8080" # Web UI
-      - "58946:58946" # Incoming torrent traffic (TCP)
-      - "58946:58946/udp" # Incoming torrent traffic (UDP)
+      - 8880:8080 # Web UI
+      - 58946:58946 # Incoming torrent traffic (TCP)
+      - 58946:58946/udp # Incoming torrent traffic (UDP)
     restart: always
   qui:
     image: ghcr.io/autobrr/qui:latest
