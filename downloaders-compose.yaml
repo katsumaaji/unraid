@@ -20,7 +20,7 @@ services:
       - PGID=100
       - WEBUI_PORT=8880
     volumes:
-      - /mnt/user/appdata/binhex-qbittorrentvpn:/config
+      - /mnt/user/appdata/binhex-qbittorrent:/config
       - /mnt/user/data:/data
     ports:
       - 8880:8080 # Web UI
