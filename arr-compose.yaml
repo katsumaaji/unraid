@@ -57,7 +57,7 @@ services:
       - 7879:7878
     restart: always
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: binhex/arch-prowlarr:latest
     container_name: prowlarr
     environment:
       - PUID=99
