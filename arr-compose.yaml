@@ -75,7 +75,7 @@ services:
       - PUID=99  # Set to your user ID (run `id -u` on host)
       - PGID=100  # Set to your group ID (run `id -g` on host)
     volumes:
-      - /mnt/user/appdata/arr-dashboard:/config
+      - /mnt/cache/appdata/arr-dashboard:/config
     ports:
       - 3000:3000
     restart: unless-stopped
