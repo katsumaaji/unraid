@@ -86,7 +86,7 @@ services:
       - VPN_SERVICE_PROVIDER=private internet access
       - OPENVPN_USER=p1002179
       - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
-      - SERVER_REGIONS=Netherlands
+      - SERVER_REGIONS=Switzerland
       - OPENVPN_PROTOCOL=tcp
       - UPDATER_PERIOD=24h
     restart: always
