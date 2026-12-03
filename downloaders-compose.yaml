@@ -87,4 +87,6 @@ services:
       - OPENVPN_USER=p1002179
       - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
       - SERVER_REGIONS=Netherlands
+      - OPENVPN_PROTOCOL=tcp
+      - UPDATER_PERIOD=24h
     restart: always
