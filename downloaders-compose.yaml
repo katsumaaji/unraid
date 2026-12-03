@@ -12,3 +12,14 @@ services:
     ports:
       - 8890:8080
     restart: always
+  qui:
+    image: ghcr.io/autobrr/qui:latest
+    container_name: qui
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/qui:/config  
+    ports:
+      - 7476:7476
