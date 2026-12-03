@@ -1,6 +1,6 @@
 services:
   sabnzbd:
-    image: lscr.io/linuxserver/sabnzbd:latest
+    image: binhex/arch-sabnzbd:latest
     container_name: sabnzbd
     environment:
       - PUID=99
@@ -23,3 +23,4 @@ services:
       - /mnt/user/appdata/qui:/config  
     ports:
       - 7476:7476
+  
