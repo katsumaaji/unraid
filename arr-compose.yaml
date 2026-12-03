@@ -1,7 +1,7 @@
 ---
 services:
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: binhex/arch-sonarr:latest
     container_name: sonarr
     environment:
       - PUID=99
@@ -15,7 +15,7 @@ services:
       - 8989:8989
     restart: always
   sonarr-anime:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: binhex/arch-sonarr:latest
     container_name: sonarr-anime
     environment:
       - PUID=99
@@ -29,7 +29,7 @@ services:
       - 8990:8989
     restart: always
   radarr:
-    image: lscr.io/linuxserver/radarr:latest
+    image: binhex/arch-radarr:latest
     container_name: radarr
     environment:
       - PUID=99
@@ -43,7 +43,7 @@ services:
       - 7878:7878
     restart: always
   radarr-ovas:
-    image: lscr.io/linuxserver/radarr:latest
+    image: binhex/arch-radarr:latest
     container_name: radarr-ovas
     environment:
       - PUID=99
