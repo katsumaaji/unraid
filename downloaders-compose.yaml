@@ -83,10 +83,11 @@ services:
     volumes:
       - /mnt/cache/appdata/gluetun:/gluetun
     environment:
-      - VPN_SERVICE_PROVIDER=private internet access
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=openvpn
+      - OPENVPN_CUSTOM_CONFIG=/gluetun/Netherlands.ovpn
       - OPENVPN_USER=p1002179
       - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
-      - SERVER_REGIONS=Switzerland
-      - OPENVPN_PROTOCOL=tcp
-      - UPDATER_PERIOD=24h
+      - HTTPPROXY=on
+      - SHADOWSOCKS=on
     restart: always
