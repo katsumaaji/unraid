@@ -55,7 +55,7 @@ services:
       - /mnt/user/data:/data #optional
     ports:
       - 7879:7878
-    restart: unless-stopped
+    restart: alwa
   prowlarr:
     image: binhex/arch-prowlarr:latest
     container_name: prowlarr
@@ -67,5 +67,5 @@ services:
       - /mnt/user/appdata/binhex-prowlarr:/config
     ports:
       - 9696:9696
-    restart: unless-stopped
+    restart: always
 
