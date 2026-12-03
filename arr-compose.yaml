@@ -14,7 +14,6 @@ services:
     ports:
       - 8989:8989
     restart: always
-
   sonarr-anime:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr-anime
@@ -28,4 +27,32 @@ services:
       - /mnt/user/data:/data #optional
     ports:
       - 8990:8989
+    restart: always
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/binhex-radarr:/config
+      - /mnt/user/data:/media #optional
+      - /mnt/user/data:/data #optional
+    ports:
+      - 7878:7878
+    restart: always
+  radarr-ovas:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr-ovas
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/binhex-radarr-ovas:/config
+      - /mnt/user/data:/media #optional
+      - /mnt/user/data:/data #optional
+    ports:
+      - 7879:7878
     restart: always
