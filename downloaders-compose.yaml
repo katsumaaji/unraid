@@ -13,20 +13,23 @@ services:
       - 8890:8080
     restart: always
   qbittorrent:
-    image: binhex/arch-qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     environment:
       - PUID=99
       - PGID=100
+      - TZ=Etc/UTC
       - WEBUI_PORT=8880
+      - TORRENTING_PORT=6881
     volumes:
-      - /mnt/user/appdata/binhex-qbittorrent:/config
-      - /mnt/user/data:/data
+      - /mnt/user/appdata/qbittorrent:/config
+      - /mnt/user/data:/downloads #optional
     ports:
-      - 8880:8080 # Web UI
-      - 58946:58946 # Incoming torrent traffic (TCP)
-      - 58946:58946/udp # Incoming torrent traffic (UDP)
-    restart: always
+      - 8080:8080
+      - 6881:6881
+      - 6881:6881/udp
+    stop_grace_period: "10s" #optional
+    restart: unless-stopped
   qui:
     image: ghcr.io/autobrr/qui:latest
     container_name: qui
