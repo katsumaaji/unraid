@@ -8,6 +8,7 @@ services:
         ipv4_address: 192.168.5.5
     volumes:
       - /mnt/user/appdata/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - /mnt/user/appdata/caddy/certs:/etc/caddy/certs:ro
       - /mnt/user/appdata/caddy/data:/data
       - /mnt/user/appdata/caddy/config:/config
 
