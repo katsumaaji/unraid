@@ -54,7 +54,7 @@ services:
     container_name: gyroidvault
     restart: unless-stopped
     ports:
-      - "3003:3000"
+      - "3003:3003"
     volumes:
       - /mnt/user/appdata/gyroidvault:/app/data
       - /mnt/user/appdata/gyroidvault/3dprints:/library
