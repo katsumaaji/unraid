@@ -23,7 +23,7 @@ services:
       - TORRENTING_PORT=6881
     volumes:
       - /mnt/user/appdata/qbittorrent:/config
-      - /mnt/user/data:/downloads #optional
+      - /mnt/user/data:/data #optional
     ports:
       - 8880:8880
       - 6881:6881
