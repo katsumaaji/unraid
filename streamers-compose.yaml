@@ -15,3 +15,16 @@ services:
     devices:
       - /dev/dri:/dev/dri # VAAPI/NVDEC/NVENC render nodes
     restart: on-failure
+  komga:
+    image: gotson/komga
+    container_name: komga
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/Komga:/config
+      - /mnt/user/data/media/Print:/books
+    ports:
+      - 25600:25600
+    restart: unless-stopped
