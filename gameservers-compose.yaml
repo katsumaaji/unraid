@@ -2,19 +2,20 @@ services:
   satisfactory-server:
     container_name: satisfactory-server
     hostname: satisfactory-server
-    image: robtme/satisfactory-server:latest
-    ports:
-      - 7777:7777/tcp
-      - 7777:7777/udp
-      - 8888:8888/tcp
-    volumes:
-      - /mnt/user/appdata/satisfactory-server:/config
-    environment:
-      - MAXPLAYERS=4
-      - PGID=99
-      - PUID=100
-      - STEAMBETA=false
+    image: wolveix/satisfactory-server:latest
     restart: unless-stopped
+    ports:
+      - "7777:7777/tcp"
+      - "7777:7777/udp"
+      - "8888:8888/tcp"
+    volumes:
+      - /mnt/user/appdata/satisfactory:/config
+    environment:
+      - PUID=99          # Unraid's nobody
+      - PGID=100         # Unraid's users
+      - MAXPLAYERS=4
+      - ROOTLESS=false
+      - STEAMBETA=false
     deploy:
       resources:
         limits:
