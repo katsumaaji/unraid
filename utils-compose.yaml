@@ -1,0 +1,37 @@
+services:
+  krusader:
+    image: jlesage/krusader
+    container_name: krusader
+    ports:
+      - 5800:5800
+    volumes:
+      - /mnt/user/appdata/binhex-krusader:/config:rw
+      - /mnt/:/storage:rw
+  qdirstat:
+    image: lscr.io/linuxserver/qdirstat:latest
+    container_name: qdirstat
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/user/appdata/QDirStat:/config
+      - /mnt/:/data
+    ports:
+      - 3000:3000
+      - 3001:3001
+    shm_size: "1gb"
+    restart: unless-stopped
+  miner:
+    image: rdavidoff/twitch-channel-points-miner-v2
+    stdin_open: true
+    tty: true
+    environment:
+      - TERM=xterm-256color
+    volumes:
+      - ./analytics:/mnt/user/appdata/twitchminer/analytics/
+      - ./cookies:/mnt/user/appdata/twitchminer/cookies/
+      - ./logs:/mnt/user/appdata/twitchminer/logs/
+      - ./run.py:/mnt/user/appdata/twitchminer/run.py:ro
+    ports:
+      - "5000:5000"
