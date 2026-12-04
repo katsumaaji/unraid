@@ -90,6 +90,7 @@ services:
       - VPN_TYPE=openvpn
       - OPENVPN_USER=p1002179
       - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
+      - SERVER_REGIONS=Netherlands
       - TZ=Etc/UTC
       - UPDATER_PERIOD=
   filebot:
