@@ -22,3 +22,25 @@ services:
           memory: 16G
         reservations:
           memory: 8G
+  valheim:
+    container_name: valheim-server
+    image: ghcr.io/lloesche/valheim-server:latest
+    restart: unless-stopped
+    cap_add:
+      - sys_nice
+    stop_grace_period: 2m
+    ports:
+      - "2456-2458:2456-2458/udp"
+    volumes:
+      - /mnt/user/appdata/valheim/config:/config
+      - /mnt/user/appdata/valheim/data:/opt/valheim
+    environment:
+      - PUID=99
+      - PGID=100
+      - SERVER_NAME=Ballgagnir
+      - WORLD_NAME=Ballgagnir
+      - SERVER_PASS=Hugeb@lls69420
+      - SERVER_PUBLIC=false
+      - TZ=Etc/UTC
+      - BACKUPS=true
+      - UPDATE_CRON=0 5 * * *
