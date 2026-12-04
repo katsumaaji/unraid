@@ -124,20 +124,5 @@ services:
     ports:
       - 8181:8181
     restart: unless-stopped
-  filebot-node:
-    image: rednoah/filebot:node
-    container_name: filebot-node
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - FILEBOT_NODE_AUTH=BASIC
-      - FILEBOT_NODE_AUTH_USER=admin
-      - FILEBOT_NODE_AUTH_PASS=yourpassword
-    volumes:
-      - /mnt/user/appdata/filebot:/data
-      - /mnt/user/data/media:/media
-    ports:
-      - "5452:5452"
-    restart: unless-stopped
 
 
