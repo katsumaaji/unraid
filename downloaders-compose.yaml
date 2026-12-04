@@ -8,7 +8,7 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /mnt/user/appdata/binhex-sabnzbdvpn:/config
-      - /mnt/user/data/:/data #optional
+      - /mnt/user/data:/data #optional
     ports:
       - 8890:8080
     restart: always
@@ -45,9 +45,9 @@ services:
     container_name: qbit_manage
     image: ghcr.io/stuffanthings/qbit_manage:latest
     volumes:
-      - /mnt/user/appdata/qbitmanage/:/config:rw
-      - /mnt/user/data/torrents/:/data/torrents:rw
-      - /mnt/user/appdata/qbittorrent/:/qbittorrent/:ro
+      - /mnt/user/appdata/qbitmanage:/config:rw
+      - /mnt/user/data/torrents:/data/torrents:rw
+      - /mnt/user/appdata/qbittorrent:/qbittorrent/:ro
     environment:
       - PUID=99
       - PGID=100
