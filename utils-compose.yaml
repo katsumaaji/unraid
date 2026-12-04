@@ -3,10 +3,10 @@ services:
     image: jlesage/krusader
     container_name: krusader
     ports:
-      - 5800:5800
+      - 5801:5801
     volumes:
       - /mnt/user/appdata/binhex-krusader:/config:rw
-      - /mnt/:/storage:rw
+      - /mnt/user/:/storage:rw
   qdirstat:
     image: lscr.io/linuxserver/qdirstat:latest
     container_name: qdirstat
@@ -16,10 +16,10 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /mnt/user/appdata/QDirStat:/config
-      - /mnt/:/data
+      - /mnt/user/:/data
     ports:
-      - 3000:3000
       - 3001:3001
+      - 3002:3002
     shm_size: "1gb"
     restart: unless-stopped
   miner:
