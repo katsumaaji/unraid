@@ -28,9 +28,9 @@ services:
     environment:
       - TERM=xterm-256color
     volumes:
-      - /mnt/user/twitchminer/analytics:/usr/src/app/analytics
-      - /mnt/user/twitchminer/cookies:/usr/src/app/cookies
-      - /mnt/user/twitchminer/logs:/usr/src/app/logs
-      - /mnt/user/twitchminer/run.py:/usr/src/app/run.py:ro
+      - /mnt/user/appdata/twitchminer/analytics:/usr/src/app/analytics
+      - /mnt/user/appdata/twitchminer/cookies:/usr/src/app/cookies
+      - /mnt/user/appdata/twitchminer/logs:/usr/src/app/logs
+      - /mnt/user/appdata/twitchminer/run.py:/usr/src/app/run.py:ro
     ports:
       - "5000:5000"
