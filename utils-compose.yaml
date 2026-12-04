@@ -34,3 +34,22 @@ services:
       - /mnt/user/appdata/twitchminer/run.py:/usr/src/app/run.py:ro
     ports:
       - "5000:5000"
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - /mnt/user/appdata/homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    stop_grace_period: 60s
+    privileged: true
+    environment:
+      TZ: Etc/UTC
+    networks:
+      br0.4:
+        ipv4_address: 192.168.30.150
+
+networks:
+  br0.4:
+    external: true
