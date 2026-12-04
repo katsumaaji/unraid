@@ -102,3 +102,13 @@ services:
     volumes:
       - "/mnt/user/appdata/filebot:/config:rw"
       - "/mnt/user/data/media:/storage:rw"
+  pinchflat:
+    image: ghcr.io/kieraneglin/pinchflat:latest
+    container_name: pinchflat
+    environment:
+      - TZ=Etc/UTC
+    ports:
+      - '8945:8945'
+    volumes:
+      - /mnt/user/appdata/Pinchflat:/config
+      - /mnt/user/data/media/youtube:/downloads
