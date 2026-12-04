@@ -1,4 +1,20 @@
 services:
+    plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - TZ=Etc/UTC
+      - PLEX_UID=99
+      - PLEX_GID=100
+      - PLEX_CLAIM=claim-xxxxxxxxxxxxxxxxxxxx # Expires in 4 minutes; only needed on first boot
+    volumes:
+      - /mnt/user/appdata/Plex-Media-Server:/config
+      - /mnt/user/data/media:/data
+      - /mnt/user/transcode:/transcode # Uses system RAM for temporary transcodes to save SSD wear
+    devices:
+      - /dev/dri:/dev/dri # Enables Intel QuickSync hardware transcoding
   emby:
     image: emby/embyserver
     container_name: embyserver
