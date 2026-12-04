@@ -3,7 +3,7 @@ services:
     image: jlesage/krusader
     container_name: krusader
     ports:
-      - 5801:5801
+      - 5801:5800
     volumes:
       - /mnt/user/appdata/binhex-krusader:/config:rw
       - /mnt/user/:/storage:rw
