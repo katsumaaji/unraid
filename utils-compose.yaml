@@ -49,9 +49,9 @@ services:
     networks:
       br0.4:
         ipv4_address: 192.168.30.150
-    networks:
-     br0.4:
-        external: true
+networks:
+  br0.4:
+    external: true
   gyroidvault:
     image: ghcr.io/teecodedev/gyroidvault:latest
     container_name: gyroidvault
