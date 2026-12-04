@@ -1,0 +1,16 @@
+services:
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    networks:
+      br0:
+        ipv4_address: 192.168.5.5
+    volumes:
+      - /mnt/user/appdata/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - /mnt/user/appdata/caddy/data:/data
+      - /mnt/user/appdata/caddy/config:/config
+
+networks:
+  br0:
+    external: true
