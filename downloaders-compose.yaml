@@ -28,10 +28,6 @@ services:
    volumes:
      - /mnt/user/appdata/qbittorrent:/config
      - /mnt/user/data:/data #optional
-   ports:
-     - 8880:8880
-     - 6881:6881
-     - 6881:6881/udp
    stop_grace_period: "10s" #optional
    restart: unless-stopped
   qui:
