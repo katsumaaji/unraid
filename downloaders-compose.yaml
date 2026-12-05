@@ -94,6 +94,7 @@ services:
      - SERVER_REGIONS=Netherlands
      - TZ=Etc/UTC
      - UPDATER_PERIOD=
+     - FIREWALL_OUTBOUND_SUBNETS=192.168.5.0/24
    restart: unless-stopped
   filebot:
     image: jlesage/filebot
