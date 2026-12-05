@@ -31,7 +31,7 @@ services:
    stop_grace_period: "10s" #optional
    restart: unless-stopped
   qui:
-    image: ghcr.io/autobrr/qui:1.37.0
+    image: ghcr.io/autobrr/qui:v1.37.0
     container_name: qui
     environment:
       - PUID=99
