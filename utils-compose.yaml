@@ -84,6 +84,47 @@ services:
       PGID: 100
       TZ: Etc/UTC
       BASE_URL: https://recipes.chrisjferrari.com
+  broker:
+    image: docker.io/valkey/valkey:9-alpine
+    container_name: paperless-broker
+    restart: unless-stopped
+    volumes:
+      - /mnt/user/appdata/paperless-ngx/redis:/data
+  db:
+    image: docker.io/library/postgres:18
+    container_name: paperless-db
+    restart: unless-stopped
+    volumes:
+      - /mnt/cache/appdata/paperless-ngx/pgdata:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: paperless
+      POSTGRES_USER: paperless
+      POSTGRES_PASSWORD: paperless
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    container_name: paperless-webserver
+    restart: unless-stopped
+    depends_on:
+      - db
+      - broker
+    ports:
+      - "8000:8000"
+    volumes:
+      - /mnt/user/appdata/paperless-ngx/data:/usr/src/paperless/data
+      - /mnt/user/appdata/paperless-ngx/media:/usr/src/paperless/media
+      - /mnt/user/appdata/paperless-ngx/export:/usr/src/paperless/export
+      - /mnt/user/appdata/paperless-ngx/consume:/usr/src/paperless/consume
+    environment:
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_DBHOST: db
+      PAPERLESS_DBENGINE: postgresql
+      PAPERLESS_SECRET_KEY: C5yHXnIRAPLvu/brbsyF9uC5H+nSYA9GZrN8vcc8sNTsWjg/8MVlLFNwiEmw8wos
+      PAPERLESS_URL: http://192.168.5.7:8000
+      PAPERLESS_ALLOWED_HOSTS: 192.168.5.7,LCARS
+      PAPERLESS_TIME_ZONE: Etc/UTC
+      PAPERLESS_OCR_LANGUAGE: eng
+      USERMAP_UID: 99
+      USERMAP_GID: 100
 volumes:
   mealie-data:
 networks:
