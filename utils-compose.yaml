@@ -62,6 +62,30 @@ services:
       - NODE_ENV=production
       - PORT=3003
       - LIBRARY_PATH=/library
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.32.0 # 
+    container_name: mealie
+    restart: always
+    networks:
+      br0:
+        ipv4_address: 192.168.5.11
+    ports:
+        - "9925:9000" # 
+    deploy:
+      resources:
+        limits:
+          memory: 1000M # 
+    volumes:
+      - mealie-data:/mnt/user/appdata/mealie
+    environment:
+      # Set Backend ENV Variables Here
+      ALLOW_SIGNUP: "false"
+      PUID: 99
+      PGID: 100
+      TZ: Etc/UTC
+      BASE_URL: https://recipes.chrisjferrari.com
+volumes:
+  mealie-data:
 networks:
   br0.4:
     external: true
