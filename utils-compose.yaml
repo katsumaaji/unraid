@@ -89,3 +89,5 @@ volumes:
 networks:
   br0.4:
     external: true
+  br0:
+    external: true
