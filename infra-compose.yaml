@@ -22,9 +22,9 @@ services:
       DOMAIN: "https://vw.chrisjferrari.com"
     volumes:
       - /mnt/user/appdata/vaultwarden/data:/data/
-  dns-server:
-    container_name: technitium03
-    hostname: technitium03
+  dns-server03:
+    container_name: dns03
+    hostname: dns03
     image: docker.io/technitium/dns-server:latest
     networks:
       br0:
@@ -84,9 +84,9 @@ services:
     restart: unless-stopped
     sysctls:
       - net.ipv4.ip_local_port_range=1024 65535 #remove when using "host" network mode
-  dns-server:
-    container_name: technitium04
-    hostname: technitium04
+  dns-server04:
+    container_name: dns04
+    hostname: dns04
     image: docker.io/technitium/dns-server:latest
     networks:
       br0:
