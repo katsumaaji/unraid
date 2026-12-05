@@ -15,6 +15,9 @@ services:
     container_name: technitium03
     hostname: dns03
     image: docker.io/technitium/dns-server:latest
+    networks:
+      br0:
+        ipv4_address: 192.168.5.3
     volumes:
       - /mnt/user/appdata/technitium03/config:/etc/dns
       - /mnt/user/appdata/technitium03/logs:/var/log/technitium/dns
