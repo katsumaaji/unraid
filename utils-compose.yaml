@@ -63,7 +63,7 @@ services:
       - PORT=3003
       - LIBRARY_PATH=/library
   mealie:
-    image: ghcr.io/mealie-recipes/mealie:v3.32.0 # 
+    image: ghcr.io/mealie-recipes/mealie:latest
     container_name: mealie
     restart: always
     networks:
