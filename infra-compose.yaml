@@ -11,7 +11,17 @@ services:
       - /mnt/user/appdata/caddy/certs:/etc/caddy/certs:ro
       - /mnt/user/appdata/caddy/data:/data
       - /mnt/user/appdata/caddy/config:/config
-  
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    networks:
+      br0:
+        ipv4_address: 192.168.5.6
+    environment:
+      DOMAIN: "https://vw.chrisjferrari.com"
+    volumes:
+      - /mnt/user/appdata/vaultwarden/data:/data/
 networks:
   br0:
     external: true
