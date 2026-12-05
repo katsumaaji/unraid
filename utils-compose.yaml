@@ -76,7 +76,7 @@ services:
         limits:
           memory: 1000M # 
     volumes:
-      - mealie-data:/mnt/user/appdata/mealie
+      - /mnt/user/appdata/mealie:/app/data
     environment:
       # Set Backend ENV Variables Here
       ALLOW_SIGNUP: "false"
@@ -125,9 +125,7 @@ services:
       PAPERLESS_OCR_LANGUAGE: eng
       USERMAP_UID: 99
       USERMAP_GID: 100
-volumes:
-  mealie-data:
-
+      
 networks:
   br0:
     external: true
