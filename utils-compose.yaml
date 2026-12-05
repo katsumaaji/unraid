@@ -127,8 +127,9 @@ services:
       USERMAP_GID: 100
 volumes:
   mealie-data:
+
 networks:
-  br0
+  br0:
     external: true
   br0.4:
     external: true
