@@ -26,6 +26,9 @@ services:
     container_name: technitium03
     hostname: technitium03
     image: docker.io/technitium/dns-server:latest
+    networks:
+      br0:
+        ipv4_address: 192.168.5.3
     # For DHCP deployments, use "host" network mode and remove all the port mappings, including the ports array by commenting them
     # network_mode: "host"
     ports:
