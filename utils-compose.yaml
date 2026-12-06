@@ -5,7 +5,7 @@ services:
     ports:
       - 5801:5800
     volumes:
-      - /mnt/user/appdata/binhex-krusader:/config:rw
+      - /mnt/cache/appdata/binhex-krusader:/config:rw
       - /mnt/user/:/storage:rw
   qdirstat:
     image: lscr.io/linuxserver/qdirstat:latest
@@ -15,7 +15,7 @@ services:
       - PGID=100
       - TZ=Etc/UTC
     volumes:
-      - /mnt/user/appdata/QDirStat:/config
+      - /mnt/cache/appdata/QDirStat:/config
       - /mnt/user/:/data
     ports:
       - 3001:3001
@@ -28,17 +28,17 @@ services:
     environment:
       - TERM=xterm-256color
     volumes:
-      - /mnt/user/appdata/twitchminer/analytics:/usr/src/app/analytics
-      - /mnt/user/appdata/twitchminer/cookies:/usr/src/app/cookies
-      - /mnt/user/appdata/twitchminer/logs:/usr/src/app/logs
-      - /mnt/user/appdata/twitchminer/run.py:/usr/src/app/run.py:ro
+      - /mnt/cache/appdata/twitchminer/analytics:/usr/src/app/analytics
+      - /mnt/cache/appdata/twitchminer/cookies:/usr/src/app/cookies
+      - /mnt/cache/appdata/twitchminer/logs:/usr/src/app/logs
+      - /mnt/cache/appdata/twitchminer/run.py:/usr/src/app/run.py:ro
     ports:
       - "5000:5000"
   homeassistant:
     container_name: homeassistant
     image: "ghcr.io/home-assistant/home-assistant:stable"
     volumes:
-      - /mnt/user/appdata/homeassistant:/config
+      - /mnt/cache/appdata/homeassistant:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     restart: unless-stopped
@@ -56,8 +56,8 @@ services:
     ports:
       - "3003:3003"
     volumes:
-      - /mnt/user/appdata/gyroidvault:/app/data
-      - /mnt/user/appdata/gyroidvault/3dprints:/library
+      - /mnt/cache/appdata/gyroidvault:/app/data
+      - /mnt/cache/appdata/gyroidvault/3dprints:/library
     environment:
       - NODE_ENV=production
       - PORT=3003
@@ -73,7 +73,7 @@ services:
         limits:
           memory: 1000M # 
     volumes:
-      - /mnt/user/appdata/mealie:/app/data
+      - /mnt/cache/appdata/mealie:/app/data
     environment:
       # Set Backend ENV Variables Here
       ALLOW_SIGNUP: "false"
@@ -86,7 +86,7 @@ services:
     container_name: paperless-broker
     restart: unless-stopped
     volumes:
-      - /mnt/user/appdata/paperless-ngx/redis:/data
+      - /mnt/cache/appdata/paperless-ngx/redis:/data
   db:
     image: docker.io/library/postgres:18
     container_name: paperless-db
@@ -107,10 +107,10 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - /mnt/user/appdata/paperless-ngx/data:/usr/src/paperless/data
-      - /mnt/user/appdata/paperless-ngx/media:/usr/src/paperless/media
-      - /mnt/user/appdata/paperless-ngx/export:/usr/src/paperless/export
-      - /mnt/user/appdata/paperless-ngx/consume:/usr/src/paperless/consume
+      - /mnt/cache/appdata/paperless-ngx/data:/usr/src/paperless/data
+      - /mnt/cache/appdata/paperless-ngx/media:/usr/src/paperless/media
+      - /mnt/cache/appdata/paperless-ngx/export:/usr/src/paperless/export
+      - /mnt/cache/appdata/paperless-ngx/consume:/usr/src/paperless/consume
     environment:
       PAPERLESS_REDIS: redis://broker:6379
       PAPERLESS_DBHOST: db
