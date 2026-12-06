@@ -7,10 +7,10 @@ services:
       br0:
         ipv4_address: 192.168.5.5
     volumes:
-      - /mnt/user/appdata/caddy/Caddyfile:/etc/caddy/Caddyfile
-      - /mnt/user/appdata/caddy/certs:/etc/caddy/certs:ro
-      - /mnt/user/appdata/caddy/data:/data
-      - /mnt/user/appdata/caddy/config:/config
+      - /mnt/cache/appdata/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - /mnt/cache/appdata/caddy/certs:/etc/caddy/certs:ro
+      - /mnt/cache/appdata/caddy/data:/data
+      - /mnt/cache/appdata/caddy/config:/config
   vaultwarden:
     image: vaultwarden/server:latest
     container_name: vaultwarden
@@ -72,8 +72,8 @@ services:
       # - DNS_SERVER_STATS_ENABLE_IN_MEMORY_STATS=false #This option will enable in-memory stats and only Last Hour data will be available on Dashboard. No stats data will be stored on disk.
       # - DNS_SERVER_STATS_MAX_STAT_FILE_DAYS=365 #Max number of days to keep the dashboard stats. Stat files older than the specified number of days will be deleted automatically. Set 0 to disable auto delete.
     volumes:
-      - /mnt/user/appdata/technitium03/config:/etc/dns
-      - /mnt/user/appdata/technitium03/logs:/var/log/technitium/dns
+      - /mnt/cache/appdata/technitium03/config:/etc/dns
+      - /mnt/cache/appdata/technitium03/logs:/var/log/technitium/dns
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:5380/api/dnsClient/healthCheck | grep '\"status\":\"ok\"'"]
       #test: ["CMD", "dig", "+short", "+norecurse", "+retry=0", "@127.0.0.1", "localhost"]
@@ -134,8 +134,8 @@ services:
       # - DNS_SERVER_STATS_ENABLE_IN_MEMORY_STATS=false #This option will enable in-memory stats and only Last Hour data will be available on Dashboard. No stats data will be stored on disk.
       # - DNS_SERVER_STATS_MAX_STAT_FILE_DAYS=365 #Max number of days to keep the dashboard stats. Stat files older than the specified number of days will be deleted automatically. Set 0 to disable auto delete.
     volumes:
-      - /mnt/user/appdata/technitium04/config:/etc/dns
-      - /mnt/user/appdata/technitium04/logs:/var/log/technitium/dns
+      - /mnt/cache/appdata/technitium04/config:/etc/dns
+      - /mnt/cache/appdata/technitium04/logs:/var/log/technitium/dns
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:5380/api/dnsClient/healthCheck | grep '\"status\":\"ok\"'"]
       #test: ["CMD", "dig", "+short", "+norecurse", "+retry=0", "@127.0.0.1", "localhost"]
