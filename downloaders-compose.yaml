@@ -7,7 +7,7 @@ services:
       - PGID=100
       - TZ=Etc/UTC
     volumes:
-      - /mnt/user/appdata/binhex-sabnzbdvpn:/config
+      - /mnt/cache/appdata/binhex-sabnzbdvpn:/config
       - /mnt/user/data:/data #optional
     ports:
       - 8890:8080
@@ -26,7 +26,7 @@ services:
      - WEBUI_PORT=8880
      - TORRENTING_PORT=6881
    volumes:
-     - /mnt/user/appdata/qbittorrent:/config
+     - /mnt/cache/appdata/qbittorrent:/config
      - /mnt/user/data:/data #optional
    stop_grace_period: "10s" #optional
    restart: unless-stopped
@@ -38,16 +38,16 @@ services:
       - PGID=100
       - TZ=Etc/UTC
     volumes:
-      - /mnt/user/appdata/qui:/config  
+      - /mnt/cache/appdata/qui:/config  
     ports:
       - 7476:7476
   qbit_manage:
     container_name: qbit_manage
     image: ghcr.io/stuffanthings/qbit_manage:latest
     volumes:
-      - /mnt/user/appdata/qbitmanage:/config:rw
+      - /mnt/cache/appdata/qbitmanage:/config:rw
       - /mnt/user/data/torrents:/data/torrents:rw
-      - /mnt/user/appdata/qbittorrent:/qbittorrent/:ro
+      - /mnt/cache/appdata/qbittorrent:/qbittorrent/:ro
     environment:
       - PUID=99
       - PGID=100
@@ -85,7 +85,7 @@ services:
      - 8388:8388/tcp # Shadowsocks
      - 8388:8388/udp # Shadowsocks
    volumes:
-     - /mnt/user/appdata/gluetun:/gluetun
+     - /mnt/cache/appdata/gluetun:/gluetun
    environment:
      - VPN_SERVICE_PROVIDER=private internet access
      - VPN_TYPE=openvpn
@@ -102,7 +102,7 @@ services:
     ports:
       - "5800:5800"
     volumes:
-      - "/mnt/user/appdata/filebot:/config:rw"
+      - "/mnt/cache/appdata/filebot:/config:rw"
       - "/mnt/user/data/media:/storage:rw"
   pinchflat:
     image: ghcr.io/kieraneglin/pinchflat:latest
@@ -112,7 +112,7 @@ services:
     ports:
       - '8945:8945'
     volumes:
-      - /mnt/user/appdata/Pinchflat:/config
+      - /mnt/cache/appdata/Pinchflat:/config
       - /mnt/user/data/media/youtube:/downloads
   metube:
     image: ghcr.io/alexta69/metube
