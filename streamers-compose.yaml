@@ -11,7 +11,7 @@ services:
       - PLEX_CLAIM=claim-xxxxxxxxxxxxxxxxxxxx # Expires in 4 minutes; only needed on first boot
     volumes:
       - /mnt/cache/appdata/Plex-Media-Server:/config
-      - /mnt/cache/data/media:/data
+      - /mnt/user/data/media:/data
       - /mnt/cache/appdata/Plex-Media-Server/transcode:/transcode # Uses system RAM for temporary transcodes to save SSD wear
     devices:
       - /dev/dri:/dev/dri # Enables Intel QuickSync hardware transcoding
@@ -40,7 +40,7 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /mnt/cache/appdata/Komga:/config
-      - /mnt/cache/data/media/Print:/books
+      - /mnt/user/data/media/Print:/books
     ports:
       - 25600:25600
     restart: unless-stopped
