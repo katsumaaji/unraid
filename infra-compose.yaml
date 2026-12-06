@@ -152,7 +152,7 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock # Optional, only if you want docker integration
-      - /mnt/cache/appdata/homarr:/appdata
+      - ./homarr/appdata:/mnt/cache/appdata/homarr
     environment:
       - SECRET_ENCRYPTION_KEY=3863745ae4e54547492776a64f2d234e59ade66d0ede233e10a3bfb9546cda4b
     ports:
