@@ -21,7 +21,7 @@ services:
     environment:
       DOMAIN: "https://vw.chrisjferrari.com"
     volumes:
-      - /mnt/user/appdata/vaultwarden/data:/data/
+      - /mnt/cache/appdata/vaultwarden/data:/data/
   dns-server03:
     container_name: dns03
     hostname: dns03
