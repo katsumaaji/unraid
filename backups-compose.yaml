@@ -12,7 +12,7 @@ services:
     volumes:
       - /mnt/user/appdata/duplicati:/config
       - /mnt/remotes/NAS_unraid_backups:/backups
-      - /mnt/user/:/source
+      - /mnt/user:/source
     ports:
       - 8200:8200
     restart: unless-stopped
