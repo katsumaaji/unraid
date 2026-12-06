@@ -1,0 +1,18 @@
+services:
+  duplicati:
+    image: lscr.io/linuxserver/duplicati:latest
+    container_name: duplicati
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+      - SETTINGS_ENCRYPTION_KEY=2eHejPRn*$*$mqw_VpuxU2E~m5V9?0zcPjSKWtvIf
+      - CLI_ARGS= #optional
+      - DUPLICATI__WEBSERVICE_PASSWORD=Jalsarah123 #optional
+    volumes:
+      - /mnt/user/appdata/duplicati:/config
+      - /mnt/remotes/NAS_unraid_backups:/backups
+      - /mnt/user/:/source
+    ports:
+      - 8200:8200
+    restart: unless-stopped
