@@ -164,8 +164,6 @@ services:
       - "8899:8080"
     volumes:
       - /mnt/cache/appdata/searxng:/etc/searxng:rw
-    env_file:
-      - .env
     restart: unless-stopped
     cap_drop:
       - ALL
