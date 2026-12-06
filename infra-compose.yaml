@@ -157,6 +157,28 @@ services:
       - SECRET_ENCRYPTION_KEY=3863745ae4e54547492776a64f2d234e59ade66d0ede233e10a3bfb9546cda4b
     ports:
       - '7575:7575'
+  searxng:
+    container_name: searxng
+    image: searxng/searxng:latest
+    ports:
+      - "8899:8080"
+    volumes:
+      - /mnt/cache/appdata/searxng:/etc/searxng:rw
+    env_file:
+      - .env
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+      - DAC_OVERRIDE
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
 networks:
   br0:
     external: true
