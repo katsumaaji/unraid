@@ -6,7 +6,7 @@ services:
       - PUID=99
       - PGID=100
       - TZ=Etc/UTC
-      - SETTINGS_ENCRYPTION_KEY=2eHejPRn*$*$mqw_VpuxU2E~m5V9?0zcPjSKWtvIf
+      - SETTINGS_ENCRYPTION_KEY=a370114951ac0a69c480a6122a5112345d52937c8f0ca6cbe1f58729d6ed5747
       - CLI_ARGS= #optional
       - DUPLICATI__WEBSERVICE_PASSWORD=Jalsarah123 #optional
     volumes:
