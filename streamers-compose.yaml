@@ -10,9 +10,9 @@ services:
       - PLEX_GID=100
       - PLEX_CLAIM=claim-xxxxxxxxxxxxxxxxxxxx # Expires in 4 minutes; only needed on first boot
     volumes:
-      - /mnt/user/appdata/Plex-Media-Server:/config
-      - /mnt/user/data/media:/data
-      - /mnt/user/transcode:/transcode # Uses system RAM for temporary transcodes to save SSD wear
+      - /mnt/cache/appdata/Plex-Media-Server:/config
+      - /mnt/cache/data/media:/data
+      - /mnt/cache/appdata/Plex-Media-Server/transcode:/transcode # Uses system RAM for temporary transcodes to save SSD wear
     devices:
       - /dev/dri:/dev/dri # Enables Intel QuickSync hardware transcoding
   emby:
@@ -23,7 +23,7 @@ services:
       - GID=100 # The GID to run emby as (default 2)
       - GIDLIST=100 # A comma-separated list of additional GIDs to run emby as (default: 2)
     volumes:
-      - /mnt/user/appdata/EmbyServer:/config # Configuration directory
+      - /mnt/cache/appdata/EmbyServer:/config # Configuration directory
       - /mnt:/mnt # Media directory # Media directory
     ports:
       - 8096:8096 # HTTP port
@@ -39,8 +39,8 @@ services:
       - PGID=100
       - TZ=Etc/UTC
     volumes:
-      - /mnt/user/appdata/Komga:/config
-      - /mnt/user/data/media/Print:/books
+      - /mnt/cache/appdata/Komga:/config
+      - /mnt/cache/data/media/Print:/books
     ports:
       - 25600:25600
     restart: unless-stopped
