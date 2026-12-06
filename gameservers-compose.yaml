@@ -9,7 +9,7 @@ services:
       - "7777:7777/udp"
       - "8888:8888/tcp"
     volumes:
-      - /mnt/user/appdata/satisfactory:/config
+      - /mnt/cache/appdata/satisfactory:/config
     environment:
       - PUID=99          # Unraid's nobody
       - PGID=100         # Unraid's users
@@ -32,8 +32,8 @@ services:
     ports:
       - "2456-2458:2456-2458/udp"
     volumes:
-      - /mnt/user/appdata/valheim/config:/config
-      - /mnt/user/appdata/valheim/data:/opt/valheim
+      - /mnt/cache/appdata/valheim/config:/config
+      - /mnt/cache/appdata/valheim/data:/opt/valheim
     environment:
       - PUID=99
       - PGID=100
@@ -62,9 +62,9 @@ services:
     volumes:
         - romm_resources:/romm/resources # Resources fetched from IGDB (covers, screenshots, etc.)
         - romm_redis_data:/redis-data # Cached data for background tasks
-        - /mnt/user/roms/romm/library:/romm/library # Your game library. Check https://github.com/rommapp/romm?tab=readme-ov-file#folder-structure for more details.
-        - /mnt/user/appdata/romm/assets:/romm/assets # Uploaded saves, states, etc.
-        - /mnt/user/appdata/romm/config:/romm/config # Path where config.yml is stored
+        - /mnt/cache/roms/romm/library:/romm/library # Your game library. Check https://github.com/rommapp/romm?tab=readme-ov-file#folder-structure for more details.
+        - /mnt/cache/appdata/romm/assets:/romm/assets # Uploaded saves, states, etc.
+        - /mnt/cache/appdata/romm/config:/romm/config # Path where config.yml is stored
         # - /path/to/sync:/romm/sync # Required for ENABLE_SYNC_FOLDER_WATCHER and ENABLE_SYNC_PUSH_PULL
     ports:
         - 88:8080
