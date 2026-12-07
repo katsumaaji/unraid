@@ -177,8 +177,8 @@ services:
     ports:
       - 8998:8888
     environment:
-      - PUID=<PUID>
-      - PGID=<PGID>
+      - PUID=99
+      - PGID=100
     volumes:
       - /mnt/cache/appdata/unmanic:/config
       - /mnt/user/data/media:/library
