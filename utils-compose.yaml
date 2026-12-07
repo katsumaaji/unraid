@@ -182,7 +182,7 @@ services:
     volumes:
       - /mnt/cache/appdata/unmanic:/config
       - /mnt/user/data/media:/library
-      - /mnt/cache/unmanic:/tmp/unmanic
+      - /mnt/user/transcode/unmanic:/tmp/unmanic
 volumes:
   model-cache:
       
