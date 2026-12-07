@@ -175,7 +175,7 @@ services:
     container_name: unmanic
     image: josh5/unmanic:latest
     ports:
-      - 8888:8888
+      - 8998:8888
     environment:
       - PUID=<PUID>
       - PGID=<PGID>
