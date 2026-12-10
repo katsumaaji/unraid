@@ -11,7 +11,7 @@ services:
       - DUPLICATI__WEBSERVICE_PASSWORD=Jalsarah123 #optional
     volumes:
       - /mnt/cache/appdata/duplicati:/config
-      - /mnt/remotes/NAS_unraid_backups:/backups
+      - /mnt/remotes/NAS_unraid_backups:/backups:rslave
       - /mnt/user:/source
     ports:
       - 8200:8200
