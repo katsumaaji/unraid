@@ -12,9 +12,10 @@ services:
     volumes:
       - /mnt/cache/appdata/Plex-Media-Server:/config
       - /mnt/user/data/media:/data
-      - /mnt/cache/appdata/Plex-Media-Server/transcode:/transcode # Uses system RAM for temporary transcodes to save SSD wear
     devices:
       - /dev/dri:/dev/dri # Enables Intel QuickSync hardware transcoding
+    tmpfs:
+      - /transcode:size=16g,mode=1777 # RAM-backed transcode dir, capped at 16GB to save SSD wear
   emby:
     image: emby/embyserver
     container_name: embyserver
