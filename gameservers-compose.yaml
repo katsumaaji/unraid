@@ -11,8 +11,8 @@ services:
     volumes:
       - /mnt/cache/appdata/satisfactory:/config
     environment:
-      - PUID=99          # Unraid's nobody
-      - PGID=100         # Unraid's users
+      - PUID=99
+      - PGID=100
       - MAXPLAYERS=4
       - ROOTLESS=false
       - STEAMBETA=false
