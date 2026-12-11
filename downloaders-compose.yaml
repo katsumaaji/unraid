@@ -19,6 +19,7 @@ services:
    depends_on:
      gluetun:
        condition: service_healthy
+       restart: true
    environment:
      - PUID=99
      - PGID=100
