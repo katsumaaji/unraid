@@ -34,7 +34,7 @@ services:
             - --server-password=NHY7z6$%vLnuapbn38u
         environment:
             # Set repository password
-            KOPIA_PASSWORD: "6aHefgHb$cx9cvgrUs7"
+            KOPIA_PASSWORD: "6aHefgHbScx9cvgrUs7"
             USER: "admin"
         volumes:
             # Mount local folders needed by kopia
