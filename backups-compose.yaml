@@ -49,4 +49,4 @@ services:
       # Mount repository location
       - /mnt/remotes/NAS_unraid_backups/:/repository:rw,slave
       # Mount restore folders
-      - /mnt/user/data/temp/restores:/data/restore:rw
+      - /mnt/user/restores:/data/restore:rw
