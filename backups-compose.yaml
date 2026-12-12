@@ -16,7 +16,7 @@ services:
     ports:
       - 8200:8200
     restart: unless-stopped
-    kopia:
+  kopia:
         image: kopia/kopia:latest
         hostname: kopia
         container_name: Kopia
