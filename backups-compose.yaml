@@ -33,3 +33,24 @@ services:
       - /mnt/remotes/NAS_unraid_backups/:/repository:rw,slave
       # Mount restore folders
       - /mnt/user/restores:/data/restore:rw
+  kopia-restore:
+    image: kopia/kopia:latest
+    hostname: kopia-restore
+    container_name: kopia-restore
+    ports:
+      - 51516:51515
+    command:
+      - server
+      - start
+      - --insecure
+      - --address=0.0.0.0:51515
+      - --server-username=admin
+      - --server-password=NHY7z6$%vLnuapbn38u
+    environment:
+      TZ: "America/New_York"
+      USER: "admin"
+    volumes:
+      - /mnt/cache/appdata/kopia-restore/config:/app/config
+      - /mnt/cache/appdata/kopia-restore/cache:/app/cache
+      - /mnt/cache/appdata/kopia-restore/logs:/app/logs
+      - /mnt/user/restores:/data/restore:rw
