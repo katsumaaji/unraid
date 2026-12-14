@@ -179,6 +179,8 @@ services:
     environment:
       - PUID=99
       - PGID=100
+    devices:
+    - /dev/dri:/dev/dri
     volumes:
       - /mnt/cache/appdata/unmanic:/config
       - /mnt/user/data/media:/library
