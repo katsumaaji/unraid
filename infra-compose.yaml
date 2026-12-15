@@ -192,6 +192,19 @@ services:
       - 69:69/udp
       - 8085:80  # optional, destination should match ${NGINX_PORT} variable above.
     restart: unless-stopped
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/cache/appdata/dockhand:/app/data
+
+volumes:
+  dockhand_data:
+
 networks:
   br0:
     external: true
