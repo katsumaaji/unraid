@@ -90,23 +90,6 @@ services:
         interval: 10s
         timeout: 5s
         retries: 5
-  romarr:
-    image: ghcr.io/blizzhacker/romarr:latest
-    container_name: romarr
-    restart: unless-stopped
-    ports:
-      - "6868:6868"
-    environment:
-      PUID: 99
-      PGID: 100
-      UMASK: "002"
-      TZ: Etc/UTC
-      LIBRARY_KIND: folder
-      LIBRARY_PATH: /roms
-    volumes:
-      - /mnt/cache/appdata/romarrconfig:/config
-      - /mnt/user/roms:/roms
-      - /mnt/user/data:/downloads
 volumes:
     mysql_data:
     romm_resources:
