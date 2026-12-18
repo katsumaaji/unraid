@@ -185,6 +185,10 @@ services:
     image: pocketid/pocket-id:v3 # or ghcr.io/pocket-id/pocket-id:v3
     restart: unless-stopped
     env_file: .env
+    environment:
+      - TZ=Etc/UTC
+      - PUID=99
+      - PGID=100
     ports:
       - 1411:1411
     volumes:
