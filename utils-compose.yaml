@@ -77,7 +77,7 @@ services:
     environment:
       # Set Backend ENV Variables Here
       ALLOW_SIGNUP: "false"
-      # LOG_LEVEL: "DEBUG"
+      LOG_LEVEL: "DEBUG"
       # DB_ENGINE: sqlite # Optional: 'sqlite', 'postgres'
       OIDC_AUTH_ENABLED: True
       OIDC_SIGNUP_ENABLED: True
