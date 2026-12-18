@@ -84,6 +84,7 @@ services:
       OIDC_CONFIGURATION_URL: https://id.chrisjferrari.com/.well-known/openid-configuration
       OIDC_CLIENT_ID: bbf3d2a3-4614-47f7-8858-4062b225049f
       OIDC_CLIENT_SECRET: GsHKzILFj41k4yl9Ec9Zgq3x7QUcwWBd
+      OIDC_REQUIRES_EMAIL_VERIFICATION:false
       PUID: 99
       PGID: 100
       TZ: Etc/UTC
