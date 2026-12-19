@@ -150,9 +150,14 @@ services:
       - /dev/dri:/dev/dri
   immich-machine-learning:
     container_name: immich_machine_learning
-    image: ghcr.io/immich-app/immich-machine-learning:v3
+    image: ghcr.io/immich-app/immich-machine-learning:v3-openvino
+    device_cgroup_rules:
+      - 'c 189:* rmw'
+    devices:
+      - /dev/dri:/dev/dri
     volumes:
       - model-cache:/cache
+      - /dev/bus/usb:/dev/bus/usb
     environment:
       MACHINE_LEARNING_MODEL_REVISION: v2
     restart: always
