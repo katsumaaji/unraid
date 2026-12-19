@@ -132,7 +132,7 @@ services:
       USERMAP_GID: 100
   immich-server:
     container_name: immich_server
-    image: ghcr.io/immich-app/immich-server:v3
+    image: ghcr.io/immich-app/immich-server:v4
     volumes:
       - /mnt/user/data/media/photos:/data
       - /mnt/cache/appdata/immich-server/cache:/cache
