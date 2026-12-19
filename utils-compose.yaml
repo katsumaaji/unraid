@@ -172,7 +172,7 @@ services:
     restart: always
   database:
     container_name: immich_postgres
-    image: image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_USER: postgres
