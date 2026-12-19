@@ -180,7 +180,7 @@ services:
       POSTGRES_INITDB_ARGS: --data-checksums
       DB_STORAGE_TYPE: SSD
     volumes:
-      - /mnt/user/appdata/immich/postgres:/var/lib/postgresql/data
+      - /mnt/cache/appdata/immich/postgres:/var/lib/postgresql/data
     shm_size: 128mb
     restart: always
     healthcheck:
