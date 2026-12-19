@@ -179,21 +179,7 @@ services:
     restart: always
     healthcheck:
       disable: false
-  unmanic:
-    container_name: unmanic
-    image: josh5/unmanic:latest
-    ports:
-      - 8998:8888
-    environment:
-      - PUID=99
-      - PGID=100
-    devices:
-    - /dev/dri:/dev/dri
-    volumes:
-      - /mnt/cache/appdata/unmanic:/config
-      - /mnt/user/data/media:/library
-      - /mnt/data_cache/transcode/unmanic:/tmp/unmanic
-    restart: unless-stopped
+
 volumes:
   model-cache:
       
