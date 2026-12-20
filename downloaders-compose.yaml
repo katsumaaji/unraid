@@ -86,6 +86,7 @@ services:
      - 8887:8888/tcp # HTTP proxy
      - 8388:8388/tcp # Shadowsocks
      - 8388:8388/udp # Shadowsocks
+     - 8000:8000/tcp # HTTP control server
    volumes:
      - /mnt/cache/appdata/gluetun:/gluetun
    environment:
