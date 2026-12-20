@@ -205,7 +205,7 @@ services:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: gethomepage.dev # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.5.7:3004, dash.home.arpa # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
       PUID: 99 # optional, your user id
       PGID: 100 # optional, your group id
     ports:
