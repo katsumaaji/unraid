@@ -201,6 +201,20 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+  heimdall:
+    image: lscr.io/linuxserver/heimdall:latest
+    container_name: heimdall
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=Etc/UTC
+      - ALLOW_INTERNAL_REQUESTS=false #optional
+    volumes:
+      - /mnt/cache/appdata/heimdall:/config
+    ports:
+      - 80:80
+      - 443:443
+    restart: unless-stopped
 
 volumes:
   pocket-id-data:
