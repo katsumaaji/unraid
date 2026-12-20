@@ -201,19 +201,18 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-  heimdall:
-    image: lscr.io/linuxserver/heimdall:latest
-    container_name: heimdall
+homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
     environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
-      - ALLOW_INTERNAL_REQUESTS=false #optional
-    volumes:
-      - /mnt/cache/appdata/heimdall:/config
+      HOMEPAGE_ALLOWED_HOSTS: gethomepage.dev # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+      PUID: 99 # optional, your user id
+      PGID: 100 # optional, your group id
     ports:
-      - 81:80
-      - 444:443
+      - 3001:3000
+    volumes:
+      - /mnt/cache/appdata/homepage:/app/config # Make sure your local config directory exists
+      - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for docker integrations
     restart: unless-stopped
 
 volumes:
