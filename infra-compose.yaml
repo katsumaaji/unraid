@@ -209,7 +209,7 @@ services:
       PUID: 99 # optional, your user id
       PGID: 100 # optional, your group id
     ports:
-      - 3002:3000
+      - 3004:3000
     volumes:
       - /mnt/cache/appdata/homepage:/app/config # Make sure your local config directory exists
       - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for docker integrations
