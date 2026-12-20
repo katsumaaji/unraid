@@ -201,7 +201,7 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-homepage:
+  homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
     environment:
