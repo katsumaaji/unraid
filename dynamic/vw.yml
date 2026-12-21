@@ -14,8 +14,7 @@ http:
       entryPoints: [websecure]
       middlewares: [public-headers, internal-only]
       service: vw
-      tls:
-        certResolver: cf
+      tls: {}
 
   services:
     vw:
