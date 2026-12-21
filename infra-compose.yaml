@@ -1,16 +1,4 @@
 services:
-  caddy:
-    image: caddy:latest
-    container_name: caddy
-    restart: unless-stopped
-    networks:
-      br0:
-        ipv4_address: 192.168.5.5
-    volumes:
-      - /mnt/cache/appdata/caddy/Caddyfile:/etc/caddy/Caddyfile
-      - /mnt/cache/appdata/caddy/certs:/etc/caddy/certs:ro
-      - /mnt/cache/appdata/caddy/data:/data
-      - /mnt/cache/appdata/caddy/config:/config
   vaultwarden:
     image: vaultwarden/server:latest
     container_name: vaultwarden
