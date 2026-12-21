@@ -222,11 +222,15 @@ services:
       - "--api.insecure=true"
       - "--providers.docker=true"
       - "--entrypoints.web.address=:80"
+      - "--providers.file.directory=/etc/traefik/dynamic"
+      - "--accesslog=true"
+      - "--accesslog.format=json"
     ports:
       - "8010:80"
       - "8020:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - ./dynamic:/etc/traefik/dynamic:ro
   whoami:
     image: traefik/whoami
     container_name: whoami

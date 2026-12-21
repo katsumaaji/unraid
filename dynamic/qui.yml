@@ -1,1 +1,19 @@
+http:
+  routers:
+    qui:
+      rule: "Host(`qui.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: qui
 
+  middlewares:
+    internal-only:
+      ipAllowList:
+        sourceRange:
+          - "192.168.5.0/24"
+
+  services:
+    qui:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:7476"
