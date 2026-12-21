@@ -1,0 +1,9 @@
+http:
+  middlewares:
+    public-headers:
+      headers:
+        contentTypeNosniff: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        stsSeconds: 31536000
+        customResponseHeaders:
+          Server: ""
