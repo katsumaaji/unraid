@@ -234,6 +234,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./dynamic:/etc/traefik/dynamic:ro
+      - /mnt/cache/appdata/traefik/certs:/certs:ro
   whoami:
     image: traefik/whoami
     container_name: whoami

@@ -1,0 +1,14 @@
+http:
+  routers:
+    arrdash:
+      rule: "Host(`arrdash.home.arpa`)"
+      entryPoints: [websecure]
+      middlewares: [internal-only]
+      service: arrdash
+      tls: {}
+
+  services:
+    arrdash:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:3000"
