@@ -1,7 +1,7 @@
 http:
   routers:
     qui:
-      rule: "Host(`qui.home.arpa`)
+      rule: "Host(`qui.home.arpa`)"
       entryPoints: [web]
       middlewares: [internal-only]
       service: qui
