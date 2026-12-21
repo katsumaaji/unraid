@@ -223,7 +223,7 @@ services:
       br0:
         ipv4_address: 192.168.5.2
     env_file:
-      - /mnt/cache/appdata/traefik/cloudflare.env
+      - /app/data/traefik-cloudflare.env
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
