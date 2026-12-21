@@ -227,6 +227,13 @@ services:
       - "8020:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+  whoami:
+    image: traefik/whoami
+    container_name: whoami
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.localhost`)"
+      - "traefik.http.routers.whoami.entrypoints=web"
 
 volumes:
   pocket-id-data:
