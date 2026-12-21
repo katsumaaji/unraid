@@ -213,7 +213,7 @@ services:
     env_file:
       - /app/data/traefik-cloudflare.env
     command:
-      - "--api.insecure=true"
+      - "--api.dashboard=true"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"

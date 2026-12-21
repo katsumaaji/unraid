@@ -1,0 +1,8 @@
+http:
+  routers:
+    dashboard:
+      rule: "Host(`traefik.home.arpa`)"
+      entryPoints: [websecure]
+      middlewares: [internal-only]
+      service: api@internal
+      tls: {}
