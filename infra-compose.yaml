@@ -218,31 +218,30 @@ services:
   traefik:
     image: traefik:v3.8
     container_name: traefik
+    restart: unless-stopped
     networks:
       br0:
         ipv4_address: 192.168.5.2
+    env_file:
+      - /mnt/cache/appdata/traefik/cloudflare.env
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--providers.file.directory=/etc/traefik/dynamic"
       - "--accesslog=true"
       - "--accesslog.format=json"
-    ports:
-      - "8010:80"
-      - "8020:8080"
+      - "--certificatesresolvers.cf.acme.email=mail@chrisjferrari.com"
+      - "--certificatesresolvers.cf.acme.storage=/acme/acme.json"
+      - "--certificatesresolvers.cf.acme.dnschallenge.provider=cloudflare"
+      - "--certificatesresolvers.cf.acme.dnschallenge.resolvers=1.1.1.1:53"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./dynamic:/etc/traefik/dynamic:ro
       - /mnt/cache/appdata/traefik/certs:/certs:ro
-  whoami:
-    image: traefik/whoami
-    container_name: whoami
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`whoami.localhost`)"
-      - "traefik.http.routers.whoami.entrypoints=web"
+      - /mnt/cache/appdata/traefik/acme:/acme
 
 volumes:
   pocket-id-data:
