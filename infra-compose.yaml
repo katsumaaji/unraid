@@ -218,6 +218,9 @@ services:
   traefik:
     image: traefik:v3.8
     container_name: traefik
+    networks:
+      br0:
+        ipv4_address: 192.168.5.2
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
