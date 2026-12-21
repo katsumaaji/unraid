@@ -1,0 +1,13 @@
+http:
+  routers:
+    tautulli:
+      rule: "Host(`tautulli.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: tautulli
+
+  services:
+    tautulli:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:8181"
