@@ -1,0 +1,13 @@
+http:
+  routers:
+    sonarr:
+      rule: "Host(`sonarr.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: sonarr
+
+  services:
+    sonarr:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:8989"
