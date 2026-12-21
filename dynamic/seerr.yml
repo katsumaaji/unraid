@@ -1,0 +1,13 @@
+http:
+  routers:
+    seerr:
+      rule: "Host(`seerr.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: seerr
+
+  services:
+    seerr:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:5055"

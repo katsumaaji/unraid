@@ -1,0 +1,13 @@
+http:
+  routers:
+    prowlarr:
+      rule: "Host(`prowlarr.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: prowlarr
+
+  services:
+    prowlarr:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:9696"
