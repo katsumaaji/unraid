@@ -1,0 +1,15 @@
+http:
+  routers:
+    id:
+      rule: "Host(`id.chrisjferrari.com`)"
+      entryPoints: [websecure]
+      middlewares: [public-headers]
+      service: id
+      tls:
+        certResolver: cf
+
+  services:
+    id:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:1411"

@@ -1,0 +1,15 @@
+http:
+  routers:
+    recipes:
+      rule: "Host(`recipes.chrisjferrari.com`)"
+      entryPoints: [websecure]
+      middlewares: [public-headers]
+      service: recipes
+      tls:
+        certResolver: cf
+
+  services:
+    recipes:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:9000"

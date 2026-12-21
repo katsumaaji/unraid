@@ -1,0 +1,15 @@
+http:
+  routers:
+    ha:
+      rule: "Host(`ha.chrisjferrari.com`)"
+      entryPoints: [websecure]
+      middlewares: [public-headers]
+      service: ha
+      tls:
+        certResolver: cf
+
+  services:
+    ha:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.30.150:8123"

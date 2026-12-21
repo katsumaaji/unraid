@@ -1,0 +1,15 @@
+http:
+  routers:
+    photos:
+      rule: "Host(`photos.chrisjferrari.com`)"
+      entryPoints: [websecure]
+      middlewares: [public-headers]
+      service: photos
+      tls:
+        certResolver: cf
+
+  services:
+    photos:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:2283"
