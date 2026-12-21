@@ -1,0 +1,13 @@
+http:
+  routers:
+    radarr-ovas:
+      rule: "Host(`radarr-ovas.home.arpa`)"
+      entryPoints: [web]
+      middlewares: [internal-only]
+      service: radarr-ovas
+
+  services:
+    radarr-ovas:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.5.7:7879"
