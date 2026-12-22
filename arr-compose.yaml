@@ -73,6 +73,8 @@ services:
     environment:
       - PUID=99
       - PGID=100
+      - WEBAUTHN_RP_ID=arrdash.home.arpa
+      - WEBAUTHN_ORIGIN=https://arrdash.home.arpa
     volumes:
       - /mnt/cache/appdata/arr-dashboard:/config
     ports:
