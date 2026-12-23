@@ -66,10 +66,6 @@ services:
     restart: always
     ports:
         - "9000:9000" # 
-    deploy:
-      resources:
-        limits:
-          memory: 1000M # 
     volumes:
       - /mnt/cache/appdata/mealie:/app/data
     env_file: env/common.env
