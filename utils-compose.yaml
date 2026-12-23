@@ -10,10 +10,7 @@ services:
   qdirstat:
     image: lscr.io/linuxserver/qdirstat:latest
     container_name: qdirstat
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/QDirStat:/config
       - /mnt/user/:/data
@@ -45,8 +42,7 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     privileged: true
-    environment:
-      TZ: Etc/UTC
+    env_file: env/common.env
     networks:
       br0.4:
         ipv4_address: 192.168.30.150
@@ -59,6 +55,7 @@ services:
     volumes:
       - /mnt/cache/appdata/gyroidvault:/app/data
       - /mnt/cache/appdata/gyroidvault/3dprints:/library
+    env_file: env/common.env
     environment:
       - NODE_ENV=production
       - PORT=3003
@@ -75,6 +72,7 @@ services:
           memory: 1000M # 
     volumes:
       - /mnt/cache/appdata/mealie:/app/data
+    env_file: env/common.env
     environment:
       # Set Backend ENV Variables Here
       ALLOW_SIGNUP: "false"
@@ -86,9 +84,6 @@ services:
       OIDC_CLIENT_ID: bbf3d2a3-4614-47f7-8858-4062b225049f
       OIDC_CLIENT_SECRET: GsHKzILFj41k4yl9Ec9Zgq3x7QUcwWBd
       OIDC_REQUIRES_EMAIL_VERIFICATION: false
-      PUID: 99
-      PGID: 100
-      TZ: Etc/UTC
       BASE_URL: https://recipes.chrisjferrari.com
   broker:
     image: docker.io/valkey/valkey:9-alpine
@@ -138,8 +133,7 @@ services:
       - /mnt/user/data/media/photos:/data
       - /mnt/cache/appdata/immich-server/cache:/cache
       - /etc/localtime:/etc/localtime:ro
-    environment:
-      TZ: Etc/UTC
+    env_file: env/common.env
     ports:
       - 2283:2283
     depends_on:
