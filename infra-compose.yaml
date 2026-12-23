@@ -110,7 +110,9 @@ services:
     image: pocketid/pocket-id:v3 # or ghcr.io/pocket-id/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
-    env_file: env/common.env
+    env_file:
+      - env/common.env
+      - .env
     ports:
       - 1411:1411
     volumes:
