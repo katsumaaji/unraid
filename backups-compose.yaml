@@ -3,9 +3,6 @@ services:
     image: kopia/kopia:latest
     hostname: kopia
     container_name: Kopia
-    restart: unless-stopped
-    ports:
-      - 51515:51515
     command:
       - server
       - start
@@ -18,6 +15,8 @@ services:
     environment:
       KOPIA_PASSWORD: "6aHefgHbScx9cvgrUs7"
       USER: "admin"
+      ports:
+      - 51515:51515
     volumes:
       # Mount local folders needed by kopia
       - /mnt/cache/appdata/kopia/config:/app/config
@@ -31,3 +30,4 @@ services:
       - /mnt/remotes/NAS_unraid_backups/:/repository:rw,slave
       # Mount restore folders
       - /mnt/user/restores:/data/restore:rw
+    restart: unless-stopped
