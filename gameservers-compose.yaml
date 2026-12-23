@@ -17,10 +17,8 @@ services:
       - STEAMBETA=false
     deploy:
       resources:
-        limits:
-          memory: 16G
         reservations:
-          memory: 8G
+          memory: 16G
   valheim:
     container_name: valheim-server
     image: ghcr.io/lloesche/valheim-server:latest
