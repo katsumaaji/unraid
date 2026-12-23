@@ -2,10 +2,7 @@ services:
   sabnzbd:
     image: binhex/arch-sabnzbd:latest
     container_name: sabnzbd
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-sabnzbdvpn:/config
       - /mnt/user/data:/data #optional
@@ -20,10 +17,8 @@ services:
      gluetun:
        condition: service_healthy
        restart: true
+   env_file: env/common.env
    environment:
-     - PUID=99
-     - PGID=100
-     - TZ=Etc/UTC
      - WEBUI_PORT=8880
      - TORRENTING_PORT=6881
    volumes:
@@ -34,10 +29,7 @@ services:
   qui:
     image: ghcr.io/autobrr/qui:latest
     container_name: qui
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/qui:/config  
     ports:
@@ -49,10 +41,8 @@ services:
       - /mnt/cache/appdata/qbitmanage:/config:rw
       - /mnt/user/data/torrents:/data/torrents:rw
       - /mnt/cache/appdata/qbittorrent:/qbittorrent/:ro
+    env_file: env/common.env
     environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
       - QBT_WEB_SERVER=true    # off by default
       - QBT_WEB_USERNAME=admin # creates the login on first start
       - QBT_WEB_PASSWORD=Wh1te-Rabbit! # replace it; 8+ characters, 3 of upper/lower/number/special
@@ -89,13 +79,13 @@ services:
      - 8001:8000/tcp # HTTP control server
    volumes:
      - /mnt/cache/appdata/gluetun:/gluetun
+   env_file: env/common.env
    environment:
      - VPN_SERVICE_PROVIDER=private internet access
      - VPN_TYPE=openvpn
      - OPENVPN_USER=p1002179
      - OPENVPN_PASSWORD=G7pbt4m7T%ak^nGyH8x
      - SERVER_REGIONS=Netherlands
-     - TZ=Etc/UTC
      - UPDATER_PERIOD=
      - FIREWALL_OUTBOUND_SUBNETS=192.168.5.0/24
    restart: unless-stopped
@@ -106,12 +96,11 @@ services:
       - "5800:5800"
     volumes:
       - "/mnt/cache/appdata/filebot:/config:rw"
-      - "/mnt/user/data/media:/storage:rw"
+      - "/mnt/user/data/:/storage:rw"
   pinchflat:
     image: ghcr.io/kieraneglin/pinchflat:latest
     container_name: pinchflat
-    environment:
-      - TZ=Etc/UTC
+    env_file: env/common.env
     ports:
       - '8945:8945'
     volumes:
