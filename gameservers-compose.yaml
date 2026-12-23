@@ -10,9 +10,8 @@ services:
       - "8888:8888/tcp"
     volumes:
       - /mnt/cache/appdata/satisfactory:/config
+    env_file: env/common.env
     environment:
-      - PUID=99
-      - PGID=100
       - MAXPLAYERS=4
       - ROOTLESS=false
       - STEAMBETA=false
@@ -34,14 +33,12 @@ services:
     volumes:
       - /mnt/cache/appdata/valheim/config:/config
       - /mnt/cache/appdata/valheim/data:/opt/valheim
+    env_file: env/common.env
     environment:
-      - PUID=99
-      - PGID=100
       - SERVER_NAME=Ballgagnir
       - WORLD_NAME=Ballgagnir
       - SERVER_PASS=Hugeb@lls69420
       - SERVER_PUBLIC=false
-      - TZ=Etc/UTC
       - BACKUPS=true
       - UPDATE_CRON=0 5 * * *
   romm:
