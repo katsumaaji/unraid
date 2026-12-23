@@ -36,7 +36,7 @@ services:
     image: "ghcr.io/home-assistant/home-assistant:stable"
     volumes:
       - /mnt/cache/appdata/homeassistant:/config
-      - /mnt/cache/homeassistant/media:/media
+      - /mnt/cache/appdata/homeassistant/media:/media
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     restart: unless-stopped
