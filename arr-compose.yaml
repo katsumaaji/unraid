@@ -2,10 +2,7 @@ services:
   sonarr:
     image: binhex/arch-sonarr:latest
     container_name: sonarr
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env:file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-sonarr:/config
       - /mnt/user/data:/media
@@ -16,10 +13,7 @@ services:
   sonarr-anime:
     image: binhex/arch-sonarr:latest
     container_name: sonarr-anime
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-sonarr-anime:/config
       - /mnt/user/data:/media
@@ -30,10 +24,7 @@ services:
   radarr:
     image: binhex/arch-radarr:latest
     container_name: radarr
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-radarr:/config
       - /mnt/user/data:/media
@@ -44,10 +35,7 @@ services:
   radarr-ovas:
     image: binhex/arch-radarr:latest
     container_name: radarr-ovas
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-radarr-ovas:/config
       - /mnt/user/data:/media
@@ -58,10 +46,7 @@ services:
   prowlarr:
     image: binhex/arch-prowlarr:latest
     container_name: prowlarr
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/binhex-prowlarr:/config
     ports:
@@ -70,9 +55,8 @@ services:
   arr-dashboard:
     image: khak1s/arr-dashboard:latest
     container_name: arr-dashboard
+    env_file: env/common.env
     environment:
-      - PUID=99
-      - PGID=100
       - WEBAUTHN_RP_ID=arrdash.home.arpa
       - WEBAUTHN_ORIGIN=https://arrdash.home.arpa
     volumes:
@@ -85,9 +69,9 @@ services:
     image: ghcr.io/seerr-team/seerr:latest
     init: true
     container_name: seerr
+    env_file: env/common.env
     environment:
       - LOG_LEVEL=debug
-      - TZ=Etc/UTC
       - PORT=5055
     ports:
       - 5055:5055
@@ -116,10 +100,7 @@ services:
   tautulli:
     image: ghcr.io/tautulli/tautulli
     container_name: tautulli
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=Etc/UTC
+    env_file: env/common.env
     volumes:
       - /mnt/cache/appdata/tautulli:/config
     ports:
