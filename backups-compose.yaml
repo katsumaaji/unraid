@@ -14,7 +14,7 @@ services:
       - --address=0.0.0.0:51515
       - --server-username=admin
       - --server-password=NHY7z6$%vLnuapbn38u
-    env_file: /env/common.env
+    env_file: env/common.env
     environment:
       KOPIA_PASSWORD: "6aHefgHbScx9cvgrUs7"
       USER: "admin"
