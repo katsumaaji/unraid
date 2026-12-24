@@ -158,7 +158,7 @@ services:
       - "traefik.http.routers.api.service=api@internal"
       - "traefik.http.routers.api.middlewares=api-lan,api-auth"
       - "traefik.http.middlewares.api-lan.ipallowlist.sourcerange=192.168.5.0/24"
-      - "traefik.http.middlewares.api-auth.basicauth.users=ferrari:$$y$$05$$wh3Icp72VWF/fIMnhrOAMeGgLihDon.UTLE6.8qpRu3alz3M5U0Pu"
+      - "traefik.http.middlewares.api-auth.basicauth.users=ferrari:$$2y$$05$$wh3Icp72VWF/fIMnhrOAMeGgLihDon.UTLE6.8qpRu3alz3M5U0Pu"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./dynamic:/etc/traefik/dynamic:ro
