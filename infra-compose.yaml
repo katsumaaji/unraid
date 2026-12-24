@@ -125,18 +125,6 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
-  homepage:
-    image: ghcr.io/gethomepage/homepage:latest
-    container_name: homepage
-    env_file: .env
-    environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.5.7:3004, dash.home.arpa # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
-    ports:
-      - 3004:3000
-    volumes:
-      - /mnt/cache/appdata/homepage:/app/config # Make sure your local config directory exists
-      - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for docker integrations
-    restart: unless-stopped
   traefik:
     image: traefik:v3.8
     container_name: traefik
@@ -191,7 +179,17 @@ services:
     sysctls:
       - net.ipv4.conf.all.src_valid_mark=1
     restart: unless-stopped
-
+homarr:
+    container_name: homarr
+    image: ghcr.io/homarr-labs/homarr:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # Optional, only if you want docker integration
+      - /mnt/cache/appdata/homarr:/appdata
+    environment:
+      - SECRET_ENCRYPTION_KEY=f678de1b3b7e84de29219ad88e990bd2d98309a2ccb4426bc5d4cb88ccd186e5
+    ports:
+      - '7575:7575'
 volumes:
   pocket-id-data:
   pocket-id-cache:
