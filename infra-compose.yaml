@@ -117,7 +117,7 @@ services:
       - 1411:1411
     volumes:
       - "/mnt/cache/appdata/pocket-id:/app/data"
-      - "/mnt/cache/appdata/pocket-id-cache:/app/cache"
+      - "/mnt/cache/appdata/pocket-id/cache:/app/cache"
     # Optional healthcheck
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
